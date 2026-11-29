@@ -39,7 +39,9 @@ void sensor_thread(void)
             }
         }
 
-        k_msgq_put(&sensor_queue, &data, K_NO_WAIT);
+        if (k_msgq_put(&sensor_queue, &data, K_NO_WAIT) != 0) {
+            printk("WARNING: Sensor queue full\n");
+        }
 
         k_sleep(K_SECONDS(SENSOR_INTERVAL_SECONDS));
     }
