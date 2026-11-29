@@ -12,5 +12,6 @@ target_sources(app PRIVATE
     src/sensor_monitor.c
     src/alert.c
     src/mq2_sensor.c
+    src/flame_sensor.c
     src/alert_logic.c
 )
