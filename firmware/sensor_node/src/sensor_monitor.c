@@ -32,12 +32,13 @@ void sensor_thread(void)
                 data.mq2_raw = MQ2_ERROR_VALUE;
             }
         }
-
+#if APP_FLAME_SENSOR_ENABLED
         if (flame_ready) {
             if (flame_read(&data.flame_detected) != 0) {
                 data.flame_detected = FLAME_ERROR_VALUE;
             }
         }
+#endif
 
         if (k_msgq_put(&sensor_queue, &data, K_NO_WAIT) != 0) {
             printk("WARNING: Sensor queue full\n");
