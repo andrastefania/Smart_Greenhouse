@@ -7,4 +7,8 @@
 /* Sensor error values */
 #define DHT_ERROR_VALUE -1000.0
 
+/* Condensation risk thresholds (Celsius) */
+#define CONDENSATION_WARNING_MARGIN 2.0
+#define CONDENSATION_CRITICAL_MARGIN 0.0
+
 #endif

@@ -4,7 +4,7 @@
 #include "sensor_data.h"
 #include "alert_logic.h"
 
-void alert_thread(void)
+void processing_thread(void)
 {
     struct sensor_data data;
 
@@ -64,10 +64,28 @@ void alert_thread(void)
             printk("WET:N/A | RAW:N/A | ");
         }
 
+        /* Calculated dew point */
+        if (result.dew_point_valid) {
+            printk("Td:%.2f C | ", result.dew_point);
+        } else {
+            printk("Td:N/A | ");
+        }
+
+        /* Condensation margin */
+        if (result.margin_valid) {
+            printk("DT:%.2f C | ", result.condensation_margin);
+        } else {
+            printk("DT:N/A | ");
+        }
+
+        /* Assessment completeness */
+        printk("COMPLETE:%s | ",
+            result.assessment_complete ? "YES" : "NO");
+
         /* Risk status */
         printk("S:%s\n", status);
-    }
-}
+            }
+        }
 
-K_THREAD_DEFINE(alert_tid, 2048, alert_thread,
+K_THREAD_DEFINE(alert_tid, 2048, processing_thread,
                 NULL, NULL, NULL, 5, 0, 0);

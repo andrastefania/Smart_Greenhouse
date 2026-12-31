@@ -13,6 +13,16 @@ enum alert_level {
 
 struct alert_result {
     enum alert_level level;
+
+    /* Calculated values */
+    double dew_point;
+    double condensation_margin;
+
+    /* Calculation validity */
+    bool dew_point_valid;
+    bool margin_valid;
+
+    /* Assessment status */
     bool assessment_complete;
 };
 

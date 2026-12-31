@@ -18,7 +18,8 @@ target_sources(app PRIVATE
     src/main.c
     src/dht11_sensor.c
     src/sensor_monitor.c
-    src/alert.c
+    src/data_processing.c
     src/alert_logic.c
     src/simulated_sensor.c
+    src/dew_point.c
 )
