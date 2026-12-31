@@ -5,9 +5,11 @@ project(sensor_node)
 
 # Node-specific configuration
 set(APP_NODE_ID 1 CACHE STRING "Sensor node identifier")
+option(APP_SIMULATED "Enable simulated sensor measurements" OFF)
 
 target_compile_definitions(app PRIVATE
     APP_NODE_ID=${APP_NODE_ID}
+    APP_SIMULATED=$<BOOL:${APP_SIMULATED}>
 )
 
 target_include_directories(app PRIVATE include)
