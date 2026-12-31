@@ -8,7 +8,7 @@ K_MSGQ_DEFINE(sensor_queue, sizeof(struct sensor_data), 10, 4);
 
 void sensor_thread(void)
 {
-    struct sensor_data data;
+    struct sensor_data data ={0};
 
     while (1) {
         data.temperature = DHT_ERROR_VALUE;
