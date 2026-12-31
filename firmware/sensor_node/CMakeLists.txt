@@ -22,4 +22,5 @@ target_sources(app PRIVATE
     src/alert_logic.c
     src/simulated_sensor.c
     src/dew_point.c
+    src/fan_control.c
 )
