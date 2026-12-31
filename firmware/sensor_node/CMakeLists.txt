@@ -20,4 +20,5 @@ target_sources(app PRIVATE
     src/sensor_monitor.c
     src/alert.c
     src/alert_logic.c
+    src/simulated_sensor.c
 )

@@ -3,7 +3,6 @@
 
 #include "sensor_data.h"
 #include "alert_logic.h"
-#include "config.h"
 
 void alert_thread(void)
 {
@@ -13,10 +12,6 @@ void alert_thread(void)
         if (k_msgq_get(&sensor_queue, &data, K_FOREVER) != 0) {
             continue;
         }
-
-        bool dht_ok =
-            (data.temperature != DHT_ERROR_VALUE) &&
-            (data.humidity != DHT_ERROR_VALUE);
 
         struct alert_result result = evaluate_alert(&data);
 
@@ -37,14 +32,40 @@ void alert_thread(void)
             break;
         }
 
-        if (dht_ok) {
-            printk("T: %.2f C | RH: %.2f %% | S: %s\n",
+        /* Node identification */
+        printk("NODE:%u | SEQ:%u | MODE:%s | ",
+               (unsigned int)data.node_id,
+               (unsigned int)data.sequence,
+               data.simulated ? "SIMULATED" : "REAL");
+
+        /* Air temperature and humidity */
+        if (data.air_valid) {
+            printk("T:%.2f C | RH:%.2f %% | ",
                    data.temperature,
-                   data.humidity,
-                   status);
+                   data.humidity);
         } else {
-            printk("T: N/A | RH: N/A | S: %s\n", status);
+            printk("T:N/A | RH:N/A | ");
         }
+
+        /* Surface temperature */
+        if (data.surface_valid) {
+            printk("Ts:%.2f C | ",
+                   data.surface_temperature);
+        } else {
+            printk("Ts:N/A | ");
+        }
+
+        /* Wetness */
+        if (data.wetness_valid) {
+            printk("WET:%s | RAW:%d | ",
+                   data.wetness_detected ? "YES" : "NO",
+                   data.wetness_raw);
+        } else {
+            printk("WET:N/A | RAW:N/A | ");
+        }
+
+        /* Risk status */
+        printk("S:%s\n", status);
     }
 }
 
