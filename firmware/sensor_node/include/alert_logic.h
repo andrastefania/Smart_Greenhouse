@@ -1,4 +1,3 @@
-
 #ifndef ALERT_LOGIC_H
 #define ALERT_LOGIC_H
 
@@ -14,12 +13,6 @@ enum alert_level {
 
 struct alert_result {
     enum alert_level level;
-
-    bool high_temperature;
-    bool extreme_temperature;
-    bool high_gas;
-    bool extreme_gas;
-    bool flame_detected;
     bool assessment_complete;
 };
 

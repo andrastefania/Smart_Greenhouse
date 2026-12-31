@@ -1,4 +1,3 @@
-
 #ifndef SENSOR_DATA_H
 #define SENSOR_DATA_H
 
@@ -7,8 +6,6 @@
 struct sensor_data {
     double temperature;
     double humidity;
-    int mq2_raw;
-    int flame_detected;
 };
 
 extern struct k_msgq sensor_queue;
